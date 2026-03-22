@@ -13,7 +13,6 @@ import 'angular-mocks'
 import { $http, $q, $rootScope } from 'ngimport'
 import * as PropTypes from 'prop-types'
 import * as React from 'react'
-import { Simulate } from 'react-dom/test-utils'
 import { react2angular } from './'
 
 class TestOne extends React.Component<Props> {
@@ -28,7 +27,7 @@ class TestOne extends React.Component<Props> {
   componentWillUnmount() { }
 }
 
-const TestTwo: React.StatelessComponent<Props> = props =>
+const TestTwo: React.FC<Props> = props =>
   <div>
     <p>Foo: {props.foo}</p>
     <p>Bar: {props.bar.join(',')}</p>
@@ -36,7 +35,7 @@ const TestTwo: React.StatelessComponent<Props> = props =>
     {props.children}
   </div>
 
-const TestThree: React.StatelessComponent = () =>
+const TestThree: React.FC = () =>
   <div>Foo</div>
 
 class TestFour extends React.Component<Props> {
@@ -184,6 +183,7 @@ interface Props {
   bar: boolean[]
   baz(value: number): any
   foo: number
+  children?: React.ReactNode
 }
 
 describe('react2angular', () => {
@@ -305,7 +305,7 @@ describe('react2angular', () => {
       const element = $(`<test-angular-one foo="foo" bar="bar" baz="baz"></test-angular-one>`)
       $compile(element)(scope)
       $rootScope.$apply()
-      Simulate.click(element.find('p').eq(2)[0])
+      element.find('p').eq(2)[0].click()
       expect(baz).toHaveBeenCalledWith(42)
     })
 
@@ -397,7 +397,7 @@ describe('react2angular', () => {
       const element = $(`<test-angular-two foo="foo" bar="bar" baz="baz"></test-angular-two>`)
       $compile(element)(scope)
       $rootScope.$apply()
-      Simulate.click(element.find('p').eq(2)[0])
+      element.find('p').eq(2)[0].click()
       expect(baz).toHaveBeenCalledWith(42)
     })
 
